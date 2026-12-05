@@ -73,7 +73,7 @@ form.sb svg{flex:none;color:var(--mut)}
     </form>
     <div class="chips" id="chips" role="group" aria-label="Category"></div>
     <div class="chips when" id="when" role="group" aria-label="When"></div>
-    <p class="try">Try: <button data-q="kanafeh">kanafeh</button> <button data-q="christmas">christmas</button> <button data-q="rainbow">Rainbow St</button> <button data-q="day trip">day trip</button> <button data-q="منسف">منسف</button></p>
+    <p class="try"><a href="#list" style="font-weight:500">Organiser? List your event →</a><br>Try: <button data-q="kanafeh">kanafeh</button> <button data-q="christmas">christmas</button> <button data-q="rainbow">Rainbow St</button> <button data-q="day trip">day trip</button> <button data-q="منسف">منسف</button></p>
   </div>
   <svg class="sky" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Playful modern Amman skyline: Rainbow Street, the Raghadan flag, Abdali towers, Abdoun Bridge, a Christmas tree and Jordan Gate">
     <defs>
@@ -177,16 +177,28 @@ aside .btn{margin-top:12px;width:100%;min-height:44px;border:0;border-radius:10p
         <h2>On now &amp; coming up</h2>
         <ul class="wk" id="wk"></ul>
       </div>
-      <div class="box">
-        <h2>Add an event</h2>
-        <form id="add">
-          <label for="an">Event name</label><input id="an" required>
-          <label for="ad">Date</label><input id="ad" type="date" required>
-          <label for="aw">Where</label><input id="aw" required placeholder="e.g. Jabal Al Lweibdeh">
-          <label for="ax">Short description</label><textarea id="ax" rows="2"></textarea>
-          <button class="btn" type="submit">Add to results</button>
+      <div class="box" id="list">
+        <h2>List your event on Wein</h2>
+        <p class="note" style="margin:0 0 4px">Organisers, venues and promoters: send your event and we'll review it and reply within 24 hours. Every listing is checked by hand, so no spam gets in.</p>
+        <form id="add" novalidate>
+          <label for="an">Event name *</label><input id="an" name="name" required maxlength="120">
+          <label for="ac">Type</label><select id="ac" name="category"><option>Concert / music</option><option>Festival / market</option><option>Exhibition / art</option><option>Comedy / theatre</option><option>Family / kids</option><option>Sports / outdoors</option><option>Food / dining</option><option>Nightlife / party</option><option>Workshop / talk</option><option>Other</option></select>
+          <label for="ad">Start date *</label><input id="ad" name="start" type="date" required>
+          <label for="ae">End date</label><input id="ae" name="end" type="date">
+          <label for="at">Time</label><input id="at" name="time" maxlength="40" placeholder="e.g. 8 pm">
+          <label for="aw">Venue / area *</label><input id="aw" name="venue" required maxlength="120" placeholder="e.g. Jabal Al Lweibdeh">
+          <label for="ap">Ticket price</label><input id="ap" name="price" maxlength="60" placeholder="e.g. Free, 15 JOD">
+          <label for="al">Ticket or info link</label><input id="al" name="link" type="url" maxlength="300" placeholder="https://">
+          <label for="ax">Short description *</label><textarea id="ax" name="desc" rows="3" required maxlength="600"></textarea>
+          <label for="ao">Your name / organiser *</label><input id="ao" name="org" required maxlength="100">
+          <label for="ah">Phone / WhatsApp *</label><input id="ah" name="phone" type="tel" required maxlength="30" placeholder="+962 7…">
+          <label for="am">Email</label><input id="am" name="email" type="email" maxlength="120">
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="hp">Leave empty</label><input id="hp" name="website" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="ts" id="ats">
+          <button class="btn" type="submit" id="asb">Send for review</button>
+          <p class="note" id="amsg" role="status" aria-live="polite"></p>
         </form>
-        <p class="note">Added events are saved in your browser only — a shared database comes next if this goes live.</p>
+        <p class="note">Featured spots and promoted listings are available, so ask us when we reply.</p>
       </div>
     </aside>
   </div>
@@ -278,10 +290,16 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)
 $('when').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;when=b.dataset.w;press($('when'),'w',when);if(when!=='any'&&cat!=='event'){cat='event';press($('chips'),'c',cat)}render()});
 document.querySelector('.try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('q').value=b.dataset.q;cat='all';when='any';press($('chips'),'c',cat);press($('when'),'w',when);render()});
 $('res').addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.share);b.textContent='Copied'}catch(err){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy name',1500)});
-$('add').addEventListener('submit',e=>{e.preventDefault();
-  const x={t:'event',n:$('an').value.trim(),ar:'',a:$('aw').value.trim(),c:'Jordan',p:0,g:'',d:$('ax').value.trim()||'Community-submitted event.',s:$('ad').value,e:$('ad').value,mine:1};
-  mine.push(x);try{localStorage.setItem('wein-mine',JSON.stringify(mine))}catch(err){}
-  e.target.reset();cat='event';when='any';press($('chips'),'c',cat);press($('when'),'w',when);$('q').value='';render();week()});
+$('ats').value=Date.now();
+$('add').addEventListener('submit',async e=>{e.preventDefault();
+  const f=e.target,m=$('amsg'),b=$('asb');
+  if(!f.checkValidity()){const bad=f.querySelector(':invalid');m.textContent='Please fill in: '+(bad.labels[0]?.textContent.replace(' *','')||'required fields')+'.';bad.focus();return}
+  b.disabled=true;b.textContent='Sending…';m.textContent='';
+  try{const r=await fetch('submit.php',{method:'POST',body:new FormData(f)});const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){f.reset();$('ats').value=Date.now();m.textContent='Thanks! Your event was sent. We\u2019ll review it and get back to you within 24 hours. شكراً!'}
+    else m.textContent=j.error||'Something went wrong. Please try again.'}
+  catch(err){m.textContent='Couldn\u2019t send. Check your connection and try again.'}
+  b.disabled=false;b.textContent='Send for review'});
 
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
   D=Array.isArray(j.items)?j.items:[];
