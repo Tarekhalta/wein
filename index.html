@@ -3,7 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wein — Jordan Search</title>
+<title>Wein? وين — What's on in Amman & Jordan: events, restaurants, places to go</title>
+<meta name="description" content="Wein? (وين) is a search engine for Jordan: find events this weekend in Amman, restaurants, cafés, nightlife, things to do and day trips. وين نطلع؟ فعاليات ومطاعم وأماكن في عمّان والأردن.">
+<link rel="canonical" href="https://weinjo.com/">
+<meta name="theme-color" content="#007a3d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wein?">
+<meta property="og:url" content="https://weinjo.com/">
+<meta property="og:title" content="Wein? وين — what's on in Amman this week">
+<meta property="og:description" content="Events, restaurants, cafés and things to do in Amman and Jordan, in one search. وين نطلع اليوم؟">
+<meta property="og:image" content="https://weinjo.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_JO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wein? وين — what's on in Amman this week">
+<meta name="twitter:description" content="Events, restaurants, cafés and things to do in Amman and Jordan, in one search.">
+<meta name="twitter:image" content="https://weinjo.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wein?","alternateName":["وين","Wein Jordan","weinjo"],"url":"https://weinjo.com/","inLanguage":["en","ar"],"description":"Search engine for events, restaurants and places to go in Amman and Jordan.","potentialAction":{"@type":"SearchAction","target":"https://weinjo.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap">
 <style>
@@ -181,8 +198,10 @@ footer p{margin:4px 0;max-width:80ch}
 </style>
 <footer>
   <div class="wrap">
+    <p><b>Wein? وين</b> helps you find what's on in Amman and across Jordan: events this weekend, concerts, Christmas markets, restaurants, cafés, nightlife, family activities and day trips to Dead Sea, Petra and Wadi Rum.</p>
+    <p dir="rtl" lang="ar">وين؟ محرك بحث للأردن: فعاليات عمّان هذا الأسبوع، مطاعم وكافيهات، سهرات، نشاطات للعائلة ورحلات ليوم واحد إلى البحر الميت والبترا ووادي رم.</p>
     <p>Event dates come from ticketing sites (calendar.jo, Tzkrti, eTathkara), organisers and local guides — each result links its source. A green tick means the venue was confirmed active in 2026; for the rest, check hours on Maps before you go.</p>
-    <p>Wein? · Amman, Jordan</p>
+    <p>Wein? · Amman, Jordan · <a href="https://weinjo.com/">weinjo.com</a></p>
   </div>
 </footer>
 
@@ -268,7 +287,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
   D=Array.isArray(j.items)?j.items:[];
   const n=D.filter(x=>x.t==='event'&&['on','soon','later'].includes(status(x))).length;
   $('upd').innerHTML=`Listings updated <b>${esc(fmt(j.updated))} ${esc(String(j.updated).slice(0,4))}</b> · ${n} upcoming events · ${D.filter(x=>x.t!=='event').length} places`;
-  areas();render();week();
+  areas();{const u=new URLSearchParams(location.search).get('q');if(u)$('q').value=u}render();week();
 }).catch(()=>{$('upd').textContent='Couldn’t load listings — refresh to try again.';render();week()});
 }
 </script>
