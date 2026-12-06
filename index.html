@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wein? وين — What's on in Amman & Jordan: events, restaurants, places to go</title>
-<meta name="description" content="Wein? (وين) is a search engine for Jordan: find events this weekend in Amman, restaurants, cafés, nightlife, things to do and day trips. وين نطلع؟ فعاليات ومطاعم وأماكن في عمّان والأردن.">
+<title>Wein? وين — Search things to do in Jordan: events, restaurants, stays &amp; day trips</title>
+<meta name="description" content="Wein? (وين) is the search engine for things to do in Jordan. Find events this weekend, restaurants, cafés, nightlife, staycations, hotels and day trips, in English or Arabic, for visitors and locals alike.">
 <link rel="canonical" href="https://weinjo.com/">
 <meta name="theme-color" content="#007a3d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wein?">
 <meta property="og:url" content="https://weinjo.com/">
-<meta property="og:title" content="Wein? وين — what's on in Amman this week">
-<meta property="og:description" content="Events, restaurants, cafés and things to do in Amman and Jordan, in one search. وين نطلع اليوم؟">
+<meta property="og:title" content="Wein? — the search engine for things to do in Jordan">
+<meta property="og:description" content="Events, food, stays and day trips across Jordan in one search, for visitors and staycations. وين نطلع؟">
 <meta property="og:image" content="https://weinjo.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_JO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wein? وين — what's on in Amman this week">
-<meta name="twitter:description" content="Events, restaurants, cafés and things to do in Amman and Jordan, in one search.">
+<meta name="twitter:title" content="Wein? — the search engine for things to do in Jordan">
+<meta name="twitter:description" content="Events, food, stays and day trips across Jordan in one search, for visitors and staycations. وين نطلع؟">
 <meta name="twitter:image" content="https://weinjo.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wein?","alternateName":["وين","Wein Jordan","weinjo"],"url":"https://weinjo.com/","inLanguage":["en","ar"],"description":"Search engine for events, restaurants and places to go in Amman and Jordan.","potentialAction":{"@type":"SearchAction","target":"https://weinjo.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wein?","alternateName":["وين","Wein Jordan","weinjo"],"url":"https://weinjo.com/","inLanguage":["en","ar"],"description":"The search engine for things to do in Jordan: events, restaurants, stays and day trips.","potentialAction":{"@type":"SearchAction","target":"https://weinjo.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* VOICE: friendly local search engine, quick and plain-spoken, bilingual.
@@ -102,8 +102,8 @@ main{padding:22px 0 56px;scroll-margin-top:120px}
 .idle h2{font-size:clamp(20px,3vw,26px);margin:8px 0 4px;letter-spacing:-.01em}
 .idle p{margin:0 0 20px;color:var(--mut)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:start}
-.tile.hot{grid-column:span 2;background:linear-gradient(135deg,var(--rsoft),var(--card) 70%)}
-.tile.hot b{font-size:20px}
+.tile.hot{background:linear-gradient(135deg,var(--rsoft),var(--card) 70%)}
+
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:120px;padding:16px}}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:18px;min-height:132px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s,border-color .15s;text-align:start}
 .tile:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--green)}
@@ -195,6 +195,33 @@ legend{font-size:12px;font-weight:500;color:var(--mut);text-transform:uppercase;
 .done button{min-height:44px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:500}
 .small{font-size:12px;color:var(--mut);margin:12px 0 0;text-align:center}
 
+/* ---------- smart search, plans, saving ---------- */
+.tagline b{color:var(--ink);font-weight:500}
+.tile .tar{font-size:12px;color:var(--mut);margin-top:auto;align-self:stretch;text-align:right}
+.sec{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:start;margin:30px 0 12px}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;text-align:start}
+.ctile{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-height:64px;text-align:start;transition:border-color .15s,box-shadow .15s}
+.ctile:hover{border-color:var(--green);box-shadow:var(--sh)}
+.ctile>.ico{width:22px;height:22px;color:var(--green)}
+.ctile b{display:block;font-weight:500;font-size:15px}.ctile small{display:block;color:var(--mut);font-size:12px}
+.stat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pills{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;padding:0 4px 0 12px;min-height:32px}
+.pill.auto{background:var(--gsoft);color:var(--green)}
+.pill .ico{width:14px;height:14px}
+.pill button{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:none;color:inherit;opacity:.75}
+.pill button:hover{opacity:1;background:color-mix(in srgb,currentColor 15%,transparent)}
+.rtools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#planacts{display:inline-flex;gap:8px;flex-wrap:wrap}
+.btn2.save.on{color:var(--red);border-color:var(--red);background:var(--rsoft)}
+.btn2.save.on .ico{fill:currentColor}
+.planb .n{min-width:20px;height:20px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:500;display:grid;place-items:center;padding:0 6px}
+.planb.has .n{background:var(--red);color:#fff}
+.planb[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+@media(max-width:560px){.mapb .lbl{display:none}.mapb{width:36px;padding:0;justify-content:center}.acts{gap:6px}.fbtn .lbl{display:none}.fbtn{padding:0 11px}.sub{gap:6px}}
+.empty .ico{width:15px;height:15px;vertical-align:-2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:var(--sh2)}
+
 /* ---------- footer ---------- */
 footer{background:var(--bg);border-top:1px solid var(--line);padding:36px 0 28px;font-size:14px;color:var(--mut)}
 footer .flogo{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin:0 0 8px}
@@ -227,20 +254,31 @@ footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-fle
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.6 1.4 2.8 2.5 2.8Z"/></symbol>
+  <symbol id="i-stay" viewBox="0 0 24 24"><path d="M2 20V8M22 20v-6a3 3 0 0 0-3-3h-8v6M2 17h20"/><circle cx="6.5" cy="12.5" r="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.2Z"/><path d="M9 9.2c.2 2.4 2.4 4.6 4.8 4.8l1.1-1.1 1.6.8-.4 1.4c-3.3.3-7.4-3.8-7.1-7.1l1.4-.4.8 1.6Z"/></symbol>
+  <symbol id="i-calplus" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M7 2h10l-.6 6.5a4.4 4.4 0 0 1-8.8 0Z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6.5V8M12 16v1.5"/></symbol>
+  <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M22 12a10 10 0 0 0-20 0Z"/><path d="M12 12v7a2 2 0 0 0 4 0M12 2v1"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
 </svg>
 
 <header class="hero">
   <button class="addev" type="button" id="addev"><svg class="ico"><use href="#i-plus"/></svg> Add your event</button>
   <div class="wrap">
     <h1 class="logo">W<span class="g">e</span><span class="r">i</span><span class="g">n</span>?</h1>
-    <p class="tagline"><span lang="ar">وين؟</span> — <span>what's on, where to eat</span> <span>and where to go in Jordan</span></p>
+    <p class="tagline"><b>The search engine for things to do in Jordan.</b><br><span>Events, food, stays and day trips,</span> <span>for a visit or a staycation.</span> <span lang="ar" dir="rtl">وين نطلع؟</span></p>
     <form class="sb" id="sb" role="search">
       <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
-      <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Events, food, places… ابحث" aria-label="Search">
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try “family this weekend”… ابحث" aria-label="Search">
       <button class="go" type="submit">Search</button>
     </form>
     <p class="upd" id="upd">Loading the latest listings…</p>
-    <div class="try" id="try"><span>Try</span><button type="button" data-q="christmas">christmas</button><button type="button" data-q="kanafeh">kanafeh</button><button type="button" data-q="rainbow">Rainbow St</button><button type="button" data-q="jazz">jazz</button><button type="button" data-q="منسف">منسف</button></div>
+    <div class="try" id="try"><span>Ask anything</span><button type="button" data-q="this weekend">this weekend</button><button type="button" data-q="staycation dead sea">staycation dead sea</button><button type="button" data-q="date night">date night</button><button type="button" data-q="rainy day ideas">rainy day ideas</button><button type="button" data-q="منسف">منسف</button></div>
   </div>
   <svg class="sky" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Playful modern Amman skyline: Rainbow Street, the Raghadan flag, Abdali towers, Abdoun Bridge, a Christmas tree and Jordan Gate">
     <defs>
@@ -298,7 +336,8 @@ footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-fle
     <div class="row" id="chips" role="group" aria-label="Category"></div>
     <div class="sub">
       <div class="seg" id="when" role="group" aria-label="When"></div>
-      <button class="fbtn" type="button" id="fbtn" aria-expanded="false" aria-controls="filters"><svg class="ico"><use href="#i-filter"/></svg>Filters<span class="dot"></span></button>
+      <button class="fbtn planb" type="button" id="planbtn" aria-pressed="false"><svg class="ico"><use href="#i-heart"/></svg><span class="lbl">My plan</span><span class="n">0</span></button>
+      <button class="fbtn" type="button" id="fbtn" aria-expanded="false" aria-controls="filters"><svg class="ico"><use href="#i-filter"/></svg><span class="lbl">Filters</span><span class="dot"></span></button>
     </div>
     <div class="filters" id="filters" hidden>
       <label>Area<select id="area"></select></label>
@@ -312,7 +351,7 @@ footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-fle
 <main class="wrap" id="main">
   <div class="layout" id="layout">
     <section aria-live="polite" id="results">
-      <div class="rhead" id="rhead" hidden><p class="stat" id="stat"></p><button class="clear" type="button" id="clear">Clear all</button></div>
+      <div class="rhead" id="rhead" hidden><p class="stat" id="stat"></p><div class="rtools"><span id="planacts" hidden><button class="btn2 pri" type="button" id="planwa"><svg class="ico"><use href="#i-wa"/></svg>Share plan on WhatsApp</button><button class="btn2" type="button" id="planclear">Clear plan</button></span><button class="clear" type="button" id="clear">Start over</button></div></div>
       <ul class="res" id="res"></ul>
     </section>
     <aside class="rail" id="rail" hidden>
@@ -328,6 +367,8 @@ footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-fle
     </aside>
   </div>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <dialog id="addlg" aria-labelledby="addh">
   <div class="dh">
@@ -379,7 +420,7 @@ footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-fle
   <div class="wrap">
     <div>
         <p class="flogo">W<span class="g">e</span><span class="r">i</span><span class="g">n</span>?</p>
-        <p>Wein? helps you find what's on in Amman and across Jordan: events this weekend, concerts, Christmas markets, restaurants, cafés, nightlife, family activities and day trips to the Dead Sea, Petra and Wadi Rum.</p>
+        <p>Wein? is the search engine for things to do in Jordan, for visitors and for locals on a staycation. Ask in your own words, in English or Arabic, to find events this weekend, restaurants, cafés, nightlife, family days, resorts and desert camps, and day trips to the Dead Sea, Petra and Wadi Rum. Save what you like to your plan and share it on WhatsApp.</p>
         <p dir="rtl" lang="ar">وين؟ محرك بحث للأردن: فعاليات عمّان هذا الأسبوع، مطاعم وكافيهات، سهرات، نشاطات للعائلة ورحلات ليوم واحد إلى البحر الميت والبترا ووادي رم.</p>
         <p>Event dates come from ticketing sites (calendar.jo, Tzkrti, eTathkara), organisers and local guides, and each result links its source. A green tick means we confirmed the place was active in 2026. For the rest, check opening hours on Maps before you go.</p>
       </div>
@@ -391,10 +432,11 @@ footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-fle
 
 <script>
 {
-const CAT=[['all','All'],['event','Events'],['food','Restaurants'],['cafe','Cafés'],['night','Nightlife'],['do','Things to do'],['trip','Day trips']];
+const CAT=[['all','All'],['event','Events'],['food','Restaurants'],['cafe','Cafés'],['night','Nightlife'],['do','Things to do'],['trip','Day trips'],['stay','Stays']];
 const WHEN=[['any','Any time'],['today','Today'],['weekend','This weekend'],['week','Next 7 days'],['month','This month']];
-const LBL={event:'Event',food:'Restaurant',cafe:'Café',night:'Nightlife',do:'Thing to do',trip:'Day trip'};
-const SUBT={event:'Concerts, markets & shows',food:'From street food to fine dining',cafe:'Coffee, books & argileh',night:'Rooftops, bars & DJ nights',do:'Sights, museums & walks',trip:'Dead Sea, Petra, Wadi Rum'};
+const WL={today:'Today',tomorrow:'Tomorrow',weekend:'This weekend',week:'Next 7 days',month:'This month'};
+const LBL={event:'Event',food:'Restaurant',cafe:'Café',night:'Nightlife',do:'Thing to do',trip:'Day trip',stay:'Stay'};
+const SUBT={event:'Concerts, markets & shows',food:'Street food to fine dining',cafe:'Coffee, books & argileh',night:'Rooftops, bars & DJ nights',do:'Sights, museums & walks',trip:'Dead Sea, Petra, Wadi Rum',stay:'Resorts, camps & eco-lodges'};
 const $=id=>document.getElementById(id);
 const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -404,13 +446,17 @@ const toD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(s,n)=>{const d=toD(s);d.setDate(d.getDate()+n);return iso(d)};
 const fmt=s=>toD(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const now=new Date();const today=iso(now);
-let D=[],cat='all',when='any',shown=false;
-let mine=[];try{mine=JSON.parse(localStorage.getItem('wein-mine')||'[]')}catch(e){}
+let D=[],cat='all',when='any',col='',shown=false;
+const store={get(k,f){try{return JSON.parse(localStorage.getItem(k)||'null')??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let mine=store.get('wein-mine',[]);
+let plan=new Set(store.get('wein-plan',[]));
 const all=()=>D.concat(mine);
+const key=x=>x.n+'|'+(x.s||'');
 
-// time windows: Jordan's weekend is Friday–Saturday
+// ---- time windows (Jordan's weekend is Friday–Saturday) ----
 function win(w){
   if(w==='today')return[today,today];
+  if(w==='tomorrow'){const t=add(today,1);return[t,t]}
   if(w==='week')return[today,add(today,6)];
   if(w==='month'){const d=toD(today);return[today,iso(new Date(d.getFullYear(),d.getMonth()+1,0))]}
   if(w==='weekend'){const dow=toD(today).getDay();const toFri=dow===6?-1:(5-dow+7)%7;const f=add(today,toFri);return[f<today?today:f,add(f,1)]}
@@ -420,66 +466,145 @@ const endOf=x=>x.e||x.s;
 const status=x=>{if(x.t!=='event')return null;if(!x.s)return'tba';if(x.e&&x.e<today)return'off';if(!x.e&&x.s<today)return'on';if(x.s<=today&&endOf(x)>=today)return'on';if(x.s<today)return'off';return x.s<=add(today,7)?'soon':'later'};
 const stTxt={on:'On now',soon:'This week',later:'Upcoming',off:'Ended',tba:'Date TBA'};
 const live=x=>['on','soon','later'].includes(status(x));
-const inWin=(x,w=when)=>{const r=win(w);if(!r)return true;if(x.t!=='event'||!x.s)return false;const e=x.e||(x.s<=r[1]?r[1]:x.s);return x.s<=r[1]&&e>=r[0]};
+const inWin=(x,w)=>{const r=win(w);if(!r)return true;if(x.t!=='event'||!x.s)return false;const e=x.e||(x.s<=r[1]?r[1]:x.s);return x.s<=r[1]&&e>=r[0]};
 const maps=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.n+' '+(x.a==='Various'||x.a===x.c?'':x.a)+' '+x.c+' Jordan');
-const norm=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[ً-ٟ]/g,'');
+const norm=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[ً-ٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const hay=x=>norm([x.n,x.g,x.d].join(' '));
 const count=k=>all().filter(x=>k==='all'?(x.t!=='event'||live(x)):k==='event'?live(x):x.t===k).length;
 
+// ---- plans: ready-made collections for visitors & staycations ----
+const COLS={
+  weekend:{l:'This weekend',ar:'هالويكند',i:'fire',s:'Events on Fri–Sat',f:x=>x.t==='event'&&inWin(x,'weekend')},
+  staycation:{l:'Staycation',ar:'ستايكيشن',i:'stay',s:'Resorts, camps & getaways',f:x=>x.t==='stay'||/staycation|getaway|resort|\bspa\b|hot spring/.test(hay(x))},
+  first:{l:'First time in Jordan',ar:'أول زيارة',i:'star',s:'The places everyone should see',f:x=>x.t==='trip'||(x.t==='do'&&/histor|ruins|unesco|museum|castle|citadel|souk|downtown/.test(hay(x)))},
+  family:{l:'Family day',ar:'مع العيلة',i:'users',s:'Kids & family friendly',f:x=>/famil|kids|children|اطفال|عائل/.test(hay(x))},
+  date:{l:'Date night',ar:'سهرة رومانسية',i:'glass',s:'Rooftops, dinners & shows',f:x=>/\bdate\b|romantic|rooftop|fine dining|sunset|tasting|opera|jazz|wine/.test(hay(x))},
+  free:{l:'Free & budget',ar:'مجاني ورخيص',i:'coin',s:'Good times for little money',f:x=>x.p===0||x.p===1||/^free/i.test(x.price||'')||/\bfree\b|budget|cheap/.test(norm(x.g))},
+  rainy:{l:'Rainy day',ar:'يوم ماطر',i:'umbrella',s:'Indoor ideas',f:x=>x.t!=='trip'&&x.t!=='stay'&&/indoor|museum|rain|cinema|film|theatre|theater|exhibition|gallery|hammam|bath|escape|trampoline|cooking|concert|comedy|books/.test(hay(x))},
+  outdoor:{l:'Outdoors & hikes',ar:'طبيعة ومشي',i:'sun',s:'Trails, desert & nature',f:x=>/hik|trek|outdoor|nature|trail|desert|forest|canyon|wadi|walk|camp|reserve/.test(hay(x))},
+};
+const COLORDER=['weekend','staycation','first','family','date','free','rainy','outdoor'];
+
+// ---- smart search: understands time, type and mood words (English & Arabic) ----
+const RULES=[
+  [/^(today|tonight|اليوم|الليله)$/,{when:'today'}],[/^(tomorrow|بكرا|بكره|غدا|بكرى)$/,{when:'tomorrow'}],
+  [/^(weekend|weekends|الويكند|ويكند|الجمعه|السبت|العطله)$/,{when:'weekend'}],[/^(week|الاسبوع|اسبوع)$/,{when:'week'}],[/^(month|الشهر)$/,{when:'month'}],
+  [/^(events?|happening|فعاليات|فعاليه|حفلات|حفله)$/,{cat:'event'}],
+  [/^(restaurants?|eat|eating|food|dinner|lunch|breakfast|مطعم|مطاعم|اكل|غدا|عشا|فطور)$/,{cat:'food'}],
+  [/^(cafes?|café|cafés|coffee|كافيه|كافيهات|قهوه|مقهي|مقاهي)$/,{cat:'cafe'}],
+  [/^(bars?|nightlife|pubs?|clubs?|drinks|سهره|سهرات|بار)$/,{cat:'night'}],
+  [/^(hotels?|resorts?|stay|stays|camps?|lodges?|sleep|overnight|فندق|فنادق|منتجع|منتجعات|مخيم|مبيت)$/,{cat:'stay'}],
+  [/^(trips?|daytrip|رحله|رحلات|طلعه|طلعات)$/,{cat:'trip'}],
+  [/^(staycation|staycations|getaway|ستايكيشن)$/,{col:'staycation'}],
+  [/^(family|kids|children|عيله|عائله|اطفال|ولاد)$/,{col:'family'}],
+  [/^(romantic|couple|couples|رومانسي|رومانسيه)$/,{col:'date'}],
+  [/^(free|cheap|budget|مجاني|مجانا|ببلاش|رخيص)$/,{col:'free'}],
+  [/^(rainy|rain|indoor|indoors|مطر|شتا|شتوي)$/,{col:'rainy'}],
+  [/^(hike|hikes|hiking|outdoor|outdoors|nature|trek|trekking|طبيعه|هايكنج|مشي)$/,{col:'outdoor'}],
+  [/^(visiting|visitor|visitors|tourist|tourists|first|سائح|سياحه)$/,{col:'first'}],
+];
+const STOP=/^(this|the|in|at|for|a|an|to|me|my|near|on|of|and|what|whats|what's|where|wein|things|thing|do|go|out|some|good|best|night|nights|day|days|plan|plans|idea|ideas|place|places|spot|spots|activities|activity|with|my|our|وين|في|على|عند|هذا|هاد|هالـ|شو|اشي|اشياء|اماكن|مكان)$/;
+function parse(raw){
+  const out={terms:[],when:'',cat:'',cols:[],hits:[]};
+  let words=norm(raw).split(/\s+/).filter(Boolean);
+  const j=words.join(' ');
+  if(/\bdate night\b/.test(j)){out.cols.push('date');out.hits.push({k:'col',v:'date',w:['date','night']});words=words.filter(w=>w!=='date')}
+  if(/\bday trips?\b/.test(j)){out.cat='trip';out.hits.push({k:'cat',v:'trip',w:['day','trip','trips']});words=words.filter(w=>w!=='day')}
+  if(/\bfirst time\b/.test(j)){words=words.filter(w=>w!=='time')}
+  for(const w of words){
+    let hit=null;for(const[re,v]of RULES)if(re.test(w)){hit=v;break}
+    if(hit){if(hit.when&&!out.when){out.when=hit.when;out.hits.push({k:'when',v:hit.when,w:[w]})}
+      else if(hit.cat&&!out.cat){out.cat=hit.cat;out.hits.push({k:'cat',v:hit.cat,w:[w]})}
+      else if(hit.col&&!out.cols.includes(hit.col)){out.cols.push(hit.col);out.hits.push({k:'col',v:hit.col,w:[w]})}
+      continue}
+    if(STOP.test(w))continue;
+    out.terms.push(w);
+  }
+  if(out.when&&!out.cat)out.cat='event';
+  return out;
+}
+const ALIAS={knafeh:'kanafeh',kunafa:'kanafeh',knafe:'kanafeh',hommos:'hummus',houmous:'hummus',shwarma:'shawarma',shawerma:'shawarma',weibdeh:'lweibdeh',luweibdeh:'lweibdeh','deadsea':'dead sea',falafil:'falafel'};
+function score(x,terms){if(!terms.length)return 1;const h=norm([x.n,x.ar,x.a,x.c,x.g,x.d,LBL[x.t]].join(' '));let s=0;
+  for(let t of terms){t=ALIAS[t]||t;let ok=h.includes(t);if(!ok&&t.length>4&&t.endsWith('s'))ok=h.includes(t.slice(0,-1)),t=t.slice(0,-1);if(!ok)return 0;
+    if(norm(x.n).includes(t)||norm(x.ar).includes(t))s+=3;else if(norm(x.g).includes(t)||norm(x.a).includes(t))s+=2;else s+=1}return s}
+
+// ---- UI pieces ----
 function chips(){
-  $('chips').innerHTML=CAT.map(([k,v])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${shown&&k===cat}">${ic(k)}${v}${D.length&&k!=='all'?`<span class="n">${count(k)}</span>`:''}</button>`).join('');
+  $('chips').innerHTML=CAT.map(([k,v])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="false">${ic(k)}${v}${D.length&&k!=='all'?`<span class="n">${count(k)}</span>`:''}</button>`).join('');
   $('when').innerHTML=WHEN.map(([k,v])=>`<button class="chip" type="button" data-w="${k}" aria-pressed="${k===when}">${v}</button>`).join('');
 }
-const press=(box,attr,val)=>box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset[attr]===val));
-
-function score(x,terms){if(!terms.length)return 1;const hay=norm([x.n,x.ar,x.a,x.c,x.g,x.d,LBL[x.t]].join(' '));let s=0;for(const t of terms){if(!hay.includes(t))return 0;if(norm(x.n).includes(t)||norm(x.ar).includes(t))s+=3;else if(norm(x.g).includes(t))s+=2;else s+=1}return s}
+const press=(box,attr,val)=>{let on;box.querySelectorAll('.chip').forEach(c=>{const p=c.dataset[attr]===val;c.setAttribute('aria-pressed',p);if(p)on=c});
+  if(on){const l=on.offsetLeft-box.offsetLeft,r=l+on.offsetWidth;if(l<box.scrollLeft||r>box.scrollLeft+box.clientWidth)box.scrollLeft=l-16}};
+function planBtn(){$('planbtn').querySelector('.n').textContent=plan.size;$('planbtn').classList.toggle('has',plan.size>0);$('planbtn').setAttribute('aria-pressed',col==='saved')}
 
 function idle(){
   $('rhead').hidden=true;$('rail').hidden=true;$('layout').classList.remove('withrail');
-  const wk=all().filter(x=>inWin(x,'weekend')&&live(x)).length;
-  const tiles=[`<button type="button" class="tile hot" data-quick="weekend"><span class="ib">${ic('fire')}</span><b>This weekend</b><small>${wk} event${wk===1?'':'s'} on Fri–Sat</small></button>`]
-    .concat(CAT.filter(c=>c[0]!=='all').map(([k,v])=>`<button type="button" class="tile" data-c="${k}"><span class="ib">${ic(k)}</span><b>${v}</b><small>${D.length?count(k)+' · ':''}${SUBT[k]}</small></button>`));
-  $('res').outerHTML=`<div id="res" class="idle"><h2>What are you in the mood for?</h2><p>Pick a category or search above.<br><span lang="ar" dir="rtl">اختر فئة أو ابحث.</span></p><div class="tiles">${tiles.join('')}</div></div>`;
+  const tiles=COLORDER.map(k=>{const c=COLS[k];const n=all().filter(x=>c.f(x)&&(x.t!=='event'||live(x))).length;
+    return `<button type="button" class="tile${k==='weekend'?' hot':''}" data-col="${k}"><span class="ib">${ic(c.i)}</span><b>${c.l}</b><small>${D.length?n+' · ':''}${c.s}</small><span class="tar" lang="ar" dir="rtl">${c.ar}</span></button>`}).join('');
+  const cats=CAT.filter(c=>c[0]!=='all').map(([k,v])=>`<button type="button" class="ctile" data-c="${k}">${ic(k)}<span><b>${v}</b><small>${D.length?count(k)+' · ':''}${SUBT[k]}</small></span></button>`).join('');
+  $('res').outerHTML=`<div id="res" class="idle"><h2>Plan your time in Jordan</h2><p>Visiting, or a weekend staycation? Start with a plan, or just ask in your own words.<br><span lang="ar" dir="rtl">زائر أو بدك تغيّر جو؟ اختار خطة أو اكتب شو بدك.</span></p>
+  <div class="tiles">${tiles}</div><h3 class="sec">Browse by category</h3><div class="ctiles">${cats}</div></div>`;
 }
 function ensureList(){const r=$('res');if(r.tagName!=='UL'){const u=document.createElement('ul');u.id='res';u.className='res';r.replaceWith(u)}}
 
+const dtTxt=x=>x.s?`${fmt(x.s)}${x.e&&x.e!==x.s?' – '+fmt(x.e):(!x.e?' onwards':'')}`:(x.tba||'');
 function card({x,st}){
-  const price=x.price||(x.p?'$'.repeat(x.p):'');
+  const price=x.price||(x.p!=null?(x.p===0?'Free':'$'.repeat(x.p)):'');
   let tile;
   if(x.t==='event'){
     if(st==='on')tile=`<div class="date now" aria-label="On now"><b>NOW</b></div>`;
     else if(!x.s)tile=`<div class="date tba"><b>TBA</b></div>`;
     else{const d=toD(x.s);tile=`<div class="date" aria-label="${esc(fmt(x.s))}"><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB',{month:'short'})}</small></div>`}
   }else tile=`<div class="date place">${ic(x.t)}</div>`;
-  const dt=x.s?`${fmt(x.s)}${x.e&&x.e!==x.s?' – '+fmt(x.e):(!x.e?' onwards':'')}`:(x.tba||'');
+  const dt=dtTxt(x);
   const meta=[`<span>${ic('pin')}${esc(x.a)}${x.a!==x.c?', '+esc(x.c):''}</span>`,
     x.t==='event'&&dt?`<span>${ic('clock')}<b>${esc(dt)}</b>${x.time?' · '+esc(x.time):''}</span>`:'',
     price?`<span>${ic('tag')}<b>${esc(price)}</b></span>`:''].filter(Boolean).join('');
   const okTag=x.v&&x.t!=='event'?`<span class="tag ok">✓ ${esc(x.v)}</span>`:'';
+  const k=esc(key(x)),sv=plan.has(key(x));
   return `<li class="card">${tile}<div class="chead">
     <div class="crumb">${esc(LBL[x.t]||'Event')}${st?`<span class="tag ${st}">${stTxt[st]}</span>`:''}${okTag}${x.mine?'<span class="tag">Added by you</span>':''}</div>
     <h3><a href="${maps(x)}" target="_blank" rel="noopener">${esc(x.n)}</a>${x.ar?`<span class="ar" lang="ar" dir="rtl">${esc(x.ar)}</span>`:''}</h3></div><div class="cbody">
-    <p>${esc(x.d)}</p><div class="meta">${meta}</div>${x.v&&x.t==='event'?`<p class="note2">${ic('check')}${esc(x.v)}</p>`:''}
-    <div class="acts">${x.u?`<a class="btn2 pri" href="${esc(x.u)}" target="_blank" rel="noopener">${x.t==='event'?'Tickets & info':'Source'} ${ic('ext')}</a>`:''}<a class="btn2" href="${maps(x)}" target="_blank" rel="noopener">${ic('pin')}Map</a><button class="btn2 icon" type="button" data-share="${esc(x.n)}" aria-label="Copy name" title="Copy name">${ic('copy')}</button></div>
+    <p>${esc(x.d)}</p><div class="meta">${meta}</div>${x.v&&x.t==='event'?`<p class="note2">${ic('info')}${esc(x.v)}</p>`:''}
+    <div class="acts">${x.u?`<a class="btn2 pri" href="${esc(x.u)}" target="_blank" rel="noopener">${x.t==='event'?'Tickets & info':x.t==='stay'?'Book / info':'Source'} ${ic('ext')}</a>`:''}<a class="btn2 mapb" href="${maps(x)}" target="_blank" rel="noopener" title="Open in Google Maps">${ic('pin')}<span class="lbl">Map</span></a><button class="btn2 icon save${sv?' on':''}" type="button" data-save="${k}" aria-pressed="${sv}" aria-label="${sv?'Remove from my plan':'Save to my plan'}" title="${sv?'Remove from my plan':'Save to my plan'}">${ic('heart')}</button><button class="btn2 icon" type="button" data-wa="${k}" aria-label="Share on WhatsApp" title="Share on WhatsApp">${ic('wa')}</button>${x.t==='event'&&x.s?`<button class="btn2 icon" type="button" data-ics="${k}" aria-label="Add to calendar" title="Add to calendar">${ic('calplus')}</button>`:''}</div>
   </div></li>`;
 }
 
 function render(){
   const ar=$('area').value,pr=$('price').value,so=$('sort').value,hp=$('hidepast').checked;
-  $('fbtn').classList.toggle('on',!!(ar||pr||so!=='rel'||!hp));
-  if(!shown){idle();return}
+  $('fbtn').classList.toggle('on',!!(ar||pr||so!=='rel'||!hp));planBtn();
+  const raw=$('q').value.trim(),P=parse(raw);
+  const W=P.when||when,C=P.cat||cat,cols=[...new Set([col,...P.cols].filter(c=>c&&c!=='saved'))];
+  press($('chips'),'c',shown&&col!=='saved'?C:'');press($('when'),'w',W in WL||W==='any'?W:'any');
+  if(!shown){idle();sync();return}
   ensureList();
-  const raw=$('q').value.trim(),q=norm(raw),terms=q.split(/\s+/).filter(Boolean);
-  let r=all().map(x=>({x,s:score(x,terms),st:status(x)})).filter(o=>o.s>0
-    &&(cat==='all'||o.x.t===cat)&&(!ar||o.x.a===ar)&&(!pr||o.x.p==pr)&&!(hp&&o.st==='off')&&inWin(o.x));
-  const rank={on:0,soon:1,later:2,tba:3,off:5};
-  if(so==='az')r.sort((a,b)=>a.x.n.localeCompare(b.x.n));
-  else if(so==='date')r.sort((a,b)=>(a.x.s||'9')<(b.x.s||'9')?-1:(a.x.s||'9')>(b.x.s||'9')?1:0);
-  else r.sort((a,b)=>b.s-a.s||(rank[a.st]??4)-(rank[b.st]??4)||((a.x.s||'9')<(b.x.s||'9')?-1:1));
-  const wl=when!=='any'?' · '+WHEN.find(w=>w[0]===when)[1].toLowerCase():'';
+  let r;
+  if(col==='saved'){
+    r=all().filter(x=>plan.has(key(x))).map(x=>({x,s:1,st:status(x)})).sort((a,b)=>(a.x.s||'9')<(b.x.s||'9')?-1:1);
+  }else{
+    r=all().map(x=>({x,s:score(x,P.terms),st:status(x)})).filter(o=>o.s>0
+      &&(C==='all'||o.x.t===C)&&(!ar||o.x.a===ar)&&(!pr||o.x.p==pr)&&!(hp&&o.st==='off')&&(W==='any'||inWin(o.x,W))
+      &&cols.every(c=>COLS[c].f(o.x))&&(!cols.length||o.x.t!=='event'||live(o.x)));
+    const rank={on:0,soon:1,later:2,tba:3,off:5};
+    if(so==='az')r.sort((a,b)=>a.x.n.localeCompare(b.x.n));
+    else if(so==='date')r.sort((a,b)=>(a.x.s||'9')<(b.x.s||'9')?-1:(a.x.s||'9')>(b.x.s||'9')?1:0);
+    else r.sort((a,b)=>b.s-a.s||(rank[a.st]??4)-(rank[b.st]??4)||((a.x.s||'9')<(b.x.s||'9')?-1:1));
+  }
   $('rhead').hidden=false;$('rail').hidden=false;$('layout').classList.add('withrail');
-  $('stat').innerHTML=`<b>${r.length} result${r.length===1?'':'s'}</b>${raw?` for “${esc(raw)}”`:''}${cat!=='all'?' in '+CAT.find(c=>c[0]===cat)[1]:''}${wl}`;
+  // what we understood, as removable pills
+  const pills=[];
+  if(col==='saved')pills.push(`<span class="pill">${ic('heart')}My plan<button type="button" data-unset="col" aria-label="Close my plan">${ic('x')}</button></span>`);
+  if(col&&col!=='saved')pills.push(`<span class="pill">${ic(COLS[col].i)}${COLS[col].l}<button type="button" data-unset="col" aria-label="Remove ${COLS[col].l}">${ic('x')}</button></span>`);
+  for(const h of P.hits){const lab=h.k==='when'?WL[h.v]:h.k==='cat'?CAT.find(c=>c[0]===h.v)[1]:COLS[h.v].l;if(h.k==='col'&&h.v===col)continue;
+    pills.push(`<span class="pill auto" title="Understood from your search">${ic(h.k==='when'?'clock':h.k==='cat'?h.v:COLS[h.v].i)}${lab}<button type="button" data-unword="${esc(h.w.join(' '))}" aria-label="Remove ${lab}">${ic('x')}</button></span>`)}
+  if(!P.when&&when!=='any'&&col!=='saved')pills.push(`<span class="pill">${ic('clock')}${WL[when]}<button type="button" data-unset="when" aria-label="Remove ${WL[when]}">${ic('x')}</button></span>`);
+  const label=col==='saved'?`<b>${r.length} saved</b>`:`<b>${r.length} result${r.length===1?'':'s'}</b>${P.terms.length?` for “${esc(P.terms.join(' '))}”`:''}${C!=='all'&&!P.cat?' in '+CAT.find(c=>c[0]===C)[1]:''}`;
+  $('stat').innerHTML=`<span>${label}</span>${pills.length?`<span class="pills">${pills.join('')}</span>`:''}`;
+  $('planacts').hidden=col!=='saved'||!r.length;
   $('res').innerHTML=r.length?r.map(card).join('')
-    :`<li class="empty"><b>Nothing matched</b>Try fewer words, “Any time” or “All areas”, or <button class="clear" type="button" data-clear>clear all filters</button>.</li>`;
+    :col==='saved'?`<li class="empty"><b>Your plan is empty</b>Tap ${ic('heart')} on any event or place to save it here, then share the whole plan on WhatsApp.</li>`
+    :`<li class="empty"><b>Nothing matched</b>Try fewer words or another plan, or <button class="clear" type="button" data-clear>start over</button>.</li>`;
+  sync();
 }
 function week(){
   const ev=all().filter(x=>x.t==='event'&&x.s&&live(x)).sort((a,b)=>{const sa=status(a)==='on'?today:a.s,sb=status(b)==='on'?today:b.s;return sa<sb?-1:sa>sb?1:0}).slice(0,8);
@@ -487,22 +612,52 @@ function week(){
 }
 function areas(){const a=[...new Set(D.map(x=>x.a))].sort();$('area').innerHTML='<option value="">All areas</option>'+a.map(v=>`<option>${esc(v)}</option>`).join('')}
 
-// show results and bring them into view (only when the results are off-screen)
-function go(scroll){shown=true;press($('chips'),'c',cat);render();
-  if(scroll){const top=$('main').getBoundingClientRect().top;if(top>innerHeight*.6||top<0)$('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}}
-function reset(){$('q').value='';cat='all';when='any';$('area').value='';$('price').value='';$('sort').value='rel';$('hidepast').checked=true;shown=false;press($('chips'),'c','');press($('when'),'w',when);render()}
+// shareable links: ?q=…&c=…&w=…&plan=…
+function sync(){try{const u=new URLSearchParams();if(shown){const q=$('q').value.trim();if(q)u.set('q',q);if(cat!=='all')u.set('c',cat);if(when!=='any')u.set('w',when);if(col)u.set('plan',col)}
+  const s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}}
 
-$('sb').addEventListener('submit',e=>{e.preventDefault();$('q').blur();go(true)});
-$('q').addEventListener('input',()=>{if($('q').value.trim())shown=true;render();press($('chips'),'c',shown?cat:'')});
+function go(scroll){shown=true;render();
+  if(scroll){const top=$('main').getBoundingClientRect().top;if(top>innerHeight*.6||top<0)$('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}}
+function reset(){$('q').value='';cat='all';when='any';col='';$('area').value='';$('price').value='';$('sort').value='rel';$('hidepast').checked=true;shown=false;render()}
+
+// ---- actions: save, WhatsApp, calendar ----
+const byKey=k=>all().find(x=>key(x)===k);
+const shareText=x=>`${x.n}${x.ar?' · '+x.ar:''}\n${x.t==='event'&&dtTxt(x)?'🗓 '+dtTxt(x)+(x.time?' · '+x.time:'')+'\n':''}📍 ${x.a}${x.a!==x.c?', '+x.c:''}\n${x.u||maps(x)}\n\nFound on Wein? → https://weinjo.com/?q=${encodeURIComponent(x.n)}`;
+const wa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+function ics(x){
+  const e=s=>String(s).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
+  const d=s=>s.replace(/-/g,'');const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wein//weinjo.com//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+    'UID:'+d(x.s)+'-'+norm(x.n).replace(/[^a-z0-9]+/g,'-').slice(0,40)+'@weinjo.com','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d(x.s),'DTEND;VALUE=DATE:'+d(add(x.e||x.s,1)),
+    'SUMMARY:'+e(x.n),'LOCATION:'+e(x.a+(x.a!==x.c?', '+x.c:'')+', Jordan'),'DESCRIPTION:'+e((x.time?'Time: '+x.time+'\n':'')+x.d+'\n'+(x.u||'')+'\nConfirm details with the organiser. Found on Wein? weinjo.com'),
+    ...(x.u?['URL:'+x.u]:[]),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download=norm(x.n).replace(/[^a-z0-9]+/g,'-').slice(0,50)+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function toggleSave(k,b){if(plan.has(k))plan.delete(k);else plan.add(k);store.set('wein-plan',[...plan]);
+  const on=plan.has(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.title=on?'Remove from my plan':'Save to my plan';b.setAttribute('aria-label',b.title);planBtn();
+  if(col==='saved')render();toast(on?'Saved to your plan':'Removed from your plan')}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)}
+
+// ---- events ----
+$('sb').addEventListener('submit',e=>{e.preventDefault();$('q').blur();if(col==='saved')col='';go(true)});
+$('q').addEventListener('input',()=>{if($('q').value.trim()){shown=true;if(col==='saved')col=''}render()});
 ['area','price','sort','hidepast'].forEach(id=>$(id).addEventListener('change',()=>go(false)));
 $('fbtn').addEventListener('click',()=>{const f=$('filters'),o=f.hidden;f.hidden=!o;$('fbtn').setAttribute('aria-expanded',o)});
+$('planbtn').addEventListener('click',()=>{col=col==='saved'?'':'saved';go(true)});
+$('planwa').addEventListener('click',()=>{const items=all().filter(x=>plan.has(key(x))).sort((a,b)=>(a.s||'9')<(b.s||'9')?-1:1);
+  wa('My Jordan plan 🇯🇴\n\n'+items.map((x,i)=>`${i+1}. ${x.n}${x.t==='event'&&dtTxt(x)?' — '+dtTxt(x):''} (${x.a})`).join('\n')+'\n\nPlanned with Wein? → https://weinjo.com')});
+$('planclear').addEventListener('click',()=>{if(!confirm('Remove everything from your plan?'))return;plan.clear();store.set('wein-plan',[]);render()});
 document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;go(true);return}
-  const w=e.target.closest('[data-w]');if(w){when=w.dataset.w;press($('when'),'w',when);if(when!=='any'&&cat!=='event')cat='event';go(true);return}
-  const k=e.target.closest('[data-quick]');if(k){when=k.dataset.quick;cat='event';press($('when'),'w',when);go(true);return}
+  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;if(col==='saved')col='';go(true);return}
+  const w=e.target.closest('[data-w]');if(w){when=w.dataset.w;if(when!=='any'&&cat!=='event')cat='event';if(col==='saved')col='';go(true);return}
+  const k=e.target.closest('[data-col]');if(k){col=k.dataset.col;cat='all';when='any';go(true);return}
+  const u=e.target.closest('[data-unset]');if(u){if(u.dataset.unset==='col')col='';else when='any';go(false);return}
+  const uw=e.target.closest('[data-unword]');if(uw){const rm=uw.dataset.unword.split(' ');$('q').value=$('q').value.split(/\s+/).filter(w=>!rm.includes(norm(w))).join(' ');go(false);return}
   if(e.target.closest('[data-clear]')||e.target.closest('#clear')){reset();return}
-  const t=e.target.closest('#try button');if(t){$('q').value=t.dataset.q;cat='all';when='any';press($('when'),'w',when);go(true);return}
-  const s=e.target.closest('[data-share]');if(s){(async()=>{const h=s.innerHTML;try{await navigator.clipboard.writeText(s.dataset.share);s.innerHTML=ic('check')}catch(err){s.textContent='Copy blocked'}setTimeout(()=>s.innerHTML=h,1500)})();return}
+  const t=e.target.closest('#try button');if(t){$('q').value=t.dataset.q;cat='all';when='any';col='';go(true);return}
+  const s=e.target.closest('[data-save]');if(s){toggleSave(s.dataset.save,s);return}
+  const a=e.target.closest('[data-wa]');if(a){const x=byKey(a.dataset.wa);if(x)wa(shareText(x));return}
+  const i=e.target.closest('[data-ics]');if(i){const x=byKey(i.dataset.ics);if(x){ics(x);toast('Calendar file downloaded')}return}
   if(e.target.closest('[data-open-add]')){openAdd();return}
 });
 
@@ -528,12 +683,15 @@ $('add').addEventListener('submit',async e=>{e.preventDefault();
   catch(err){m.textContent='Couldn’t send. Check your connection and try again.'}
   b.disabled=false;b.textContent='Send for review'});
 
+// ---- start ----
+{const u=new URLSearchParams(location.search);const q=u.get('q'),c=u.get('c'),w=u.get('w'),p=u.get('plan');
+  if(q)$('q').value=q;if(c&&CAT.some(x=>x[0]===c))cat=c;if(w&&WHEN.some(x=>x[0]===w))when=w;if(p&&(p==='saved'||COLS[p]))col=p;shown=!!(q||c||w||p)}
 chips();render();
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
   D=Array.isArray(j.items)?j.items:[];
   const n=D.filter(live).length;
-  $('upd').innerHTML=`Updated <b>${esc(fmt(j.updated))}</b> · ${n} upcoming events · ${D.filter(x=>x.t!=='event').length} places`;
-  areas();chips();{const u=new URLSearchParams(location.search).get('q');if(u){$('q').value=u;shown=true;press($('chips'),'c',cat)}}render();week();
+  $('upd').innerHTML=`Updated <b>${esc(fmt(j.updated))}</b> · ${n} upcoming events · ${D.filter(x=>x.t!=='event').length} places &amp; stays`;
+  areas();chips();render();week();
 }).catch(()=>{$('upd').textContent='Couldn’t load listings — refresh to try again.';render();week()});
 }
 </script>
