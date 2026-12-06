@@ -59,10 +59,14 @@ form.sb svg{flex:none;color:var(--mut)}
 .when{margin-top:10px}.when .chip{background:none;font-size:13px;min-height:36px}
 .when .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .try{font-size:14px;color:var(--mut);margin:14px 0 0}
+.addev{position:absolute;top:14px;inset-inline-end:max(4vw,16px);z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;font-size:14px;font-weight:500;box-shadow:0 2px 8px light-dark(#0000001f,#00000066)}.addev:hover{text-decoration:none;filter:brightness(1.08)}
+@media (max-width:520px){.addev{top:10px;min-height:36px;padding:0 12px;font-size:13px}.hero{padding-top:58px}}
+#list{scroll-margin-top:16px}#list:target{box-shadow:0 0 0 3px var(--green)}
 .try button{border:0;background:none;color:var(--link);cursor:pointer;padding:4px;font-size:14px}
 .sky{display:block;width:100%;height:clamp(64px,15.5vw,190px);margin-top:22px}
 </style>
 <header class="hero">
+  <a class="addev" href="#list" id="addev"><span aria-hidden="true">＋</span> Add your event</a>
   <div class="wrap">
     <h1 class="logo"><span class="k">W</span><span class="g">e</span><span class="r">i</span><span class="g">n</span><span class="k">?</span><small>وين؟ — where to go, eat and what's on in Jordan</small></h1>
     <p class="upd" id="upd">Loading the latest listings…</p>
@@ -284,6 +288,7 @@ function areas(){const a=[...new Set(D.map(x=>x.a))].sort();$('area').innerHTML=
 
 
 $('sb').addEventListener('submit',e=>{e.preventDefault();render()});
+$('addev').addEventListener('click',()=>setTimeout(()=>$('an').focus({preventScroll:true}),400));
 $('q').addEventListener('input',render);
 ['area','price','sort','hidepast'].forEach(id=>$(id).addEventListener('change',render));
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;press($('chips'),'c',cat);render()});
