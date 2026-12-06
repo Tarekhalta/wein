@@ -204,6 +204,13 @@ legend{font-size:12px;font-weight:500;color:var(--mut);text-transform:uppercase;
 .ctile:hover{border-color:var(--green);box-shadow:var(--sh)}
 .ctile>.ico{width:22px;height:22px;color:var(--green)}
 .ctile b{display:block;font-weight:500;font-size:15px}.ctile small{display:block;color:var(--mut);font-size:12px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 12px}.sechead .sec{margin:0;display:flex;align-items:center;gap:8px}.sechead .sec .ico{width:16px;height:16px}
+.dtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:start}
+@media(max-width:760px){.dtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dtile{padding:14px;min-height:0}.dtile .dn{flex-direction:column;gap:0}.dtile .dn b{font-size:16px}}
+.dtile{display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:start;border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-height:112px;background:linear-gradient(160deg,var(--card) 55%,var(--gsoft));box-shadow:var(--sh);transition:transform .15s,box-shadow .15s,border-color .15s}
+.dtile:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--green)}
+.dtile .dn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dtile .dn b{font-size:17px;font-weight:500}.dtile .dn span{color:var(--mut);font-size:14px}
+.dtile small{color:var(--mut);font-size:13px}.dtile .dm{margin-top:auto;font-size:13px;font-weight:500;color:var(--green)}
 .stat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .pills{display:inline-flex;flex-wrap:wrap;gap:6px}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;padding:0 4px 0 12px;min-height:32px}
@@ -432,11 +439,14 @@ footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-fle
 
 <script>
 {
-const CAT=[['all','All'],['event','Events'],['food','Restaurants'],['cafe','Cafés'],['night','Nightlife'],['do','Things to do'],['trip','Day trips'],['stay','Stays']];
+const CAT=[['all','All'],['event','Events'],['stay','Hotels & stays'],['food','Restaurants'],['cafe','Cafés'],['night','Nightlife'],['do','Things to do'],['trip','Day trips']];
 const WHEN=[['any','Any time'],['today','Today'],['weekend','This weekend'],['week','Next 7 days'],['month','This month']];
 const WL={today:'Today',tomorrow:'Tomorrow',weekend:'This weekend',week:'Next 7 days',month:'This month'};
 const LBL={event:'Event',food:'Restaurant',cafe:'Café',night:'Nightlife',do:'Thing to do',trip:'Day trip',stay:'Stay'};
-const SUBT={event:'Concerts, markets & shows',food:'Street food to fine dining',cafe:'Coffee, books & argileh',night:'Rooftops, bars & DJ nights',do:'Sights, museums & walks',trip:'Dead Sea, Petra, Wadi Rum',stay:'Resorts, camps & eco-lodges'};
+const SUBT={event:'Concerts, markets & shows',food:'Street food to fine dining',cafe:'Coffee, books & argileh',night:'Rooftops, bars & DJ nights',do:'Sights, museums & walks',trip:'Dead Sea, Petra, Wadi Rum',stay:'Hotels, resorts, camps & lodges'};
+// where to stay: destinations
+const MAIN=['Amman','Dead Sea','Aqaba','Petra','Wadi Rum'];
+const DEST={amman:{l:'Amman',ar:'عمّان',s:'City hotels & boutique stays',f:x=>x.c==='Amman'},deadsea:{l:'Dead Sea',ar:'البحر الميت',s:'Spa resorts by the water',f:x=>x.c==='Dead Sea'},aqaba:{l:'Aqaba',ar:'العقبة',s:'Red Sea beach resorts',f:x=>x.c==='Aqaba'},petra:{l:'Petra',ar:'البترا',s:'Hotels & Bedouin camps',f:x=>x.c==='Petra'},rum:{l:'Wadi Rum',ar:'وادي رم',s:'Desert camps under the stars',f:x=>x.c==='Wadi Rum'},nature:{l:'Nature lodges',ar:'نُزل الطبيعة',s:'Dana, Ajloun, Feynan & more',f:x=>!MAIN.includes(x.c)}};
 const $=id=>document.getElementById(id);
 const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -446,7 +456,7 @@ const toD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(s,n)=>{const d=toD(s);d.setDate(d.getDate()+n);return iso(d)};
 const fmt=s=>toD(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const now=new Date();const today=iso(now);
-let D=[],cat='all',when='any',col='',shown=false;
+let D=[],cat='all',when='any',col='',dest='',shown=false;
 const store={get(k,f){try{return JSON.parse(localStorage.getItem(k)||'null')??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let mine=store.get('wein-mine',[]);
 let plan=new Set(store.get('wein-plan',[]));
@@ -542,8 +552,11 @@ function idle(){
   const tiles=COLORDER.map(k=>{const c=COLS[k];const n=all().filter(x=>c.f(x)&&(x.t!=='event'||live(x))).length;
     return `<button type="button" class="tile${k==='weekend'?' hot':''}" data-col="${k}"><span class="ib">${ic(c.i)}</span><b>${c.l}</b><small>${D.length?n+' · ':''}${c.s}</small><span class="tar" lang="ar" dir="rtl">${c.ar}</span></button>`}).join('');
   const cats=CAT.filter(c=>c[0]!=='all').map(([k,v])=>`<button type="button" class="ctile" data-c="${k}">${ic(k)}<span><b>${v}</b><small>${D.length?count(k)+' · ':''}${SUBT[k]}</small></span></button>`).join('');
+  const stays=all().filter(x=>x.t==='stay');
+  const dests=Object.entries(DEST).map(([k,d])=>{const L=stays.filter(d.f);if(!L.length)return'';const ps=L.map(x=>x.p).filter(p=>p!=null);const lo=Math.min(...ps),hi=Math.max(...ps);
+    return `<button type="button" class="dtile" data-dest="${k}"><span class="dn"><b>${d.l}</b><span lang="ar" dir="rtl">${d.ar}</span></span><small>${d.s}</small><span class="dm">${L.length} place${L.length===1?'':'s'}${ps.length?' · '+(lo===hi?'$'.repeat(hi):'$'.repeat(Math.max(lo,1))+'–'+'$'.repeat(hi)):''}</span></button>`}).join('');
   $('res').outerHTML=`<div id="res" class="idle"><h2>Plan your time in Jordan</h2><p>Visiting, or a weekend staycation? Start with a plan, or just ask in your own words.<br><span lang="ar" dir="rtl">زائر أو بدك تغيّر جو؟ اختار خطة أو اكتب شو بدك.</span></p>
-  <div class="tiles">${tiles}</div><h3 class="sec">Browse by category</h3><div class="ctiles">${cats}</div></div>`;
+  <div class="tiles">${tiles}</div>${dests?`<div class="sechead"><h3 class="sec">${ic('stay')}Where to stay</h3><button type="button" class="clear" data-c="stay">See all hotels &amp; stays →</button></div><div class="dtiles">${dests}</div>`:''}<h3 class="sec">Browse by category</h3><div class="ctiles">${cats}</div></div>`;
 }
 function ensureList(){const r=$('res');if(r.tagName!=='UL'){const u=document.createElement('ul');u.id='res';u.className='res';r.replaceWith(u)}}
 
@@ -584,7 +597,7 @@ function render(){
   }else{
     r=all().map(x=>({x,s:score(x,P.terms),st:status(x)})).filter(o=>o.s>0
       &&(C==='all'||o.x.t===C)&&(!ar||o.x.a===ar)&&(!pr||o.x.p==pr)&&!(hp&&o.st==='off')&&(W==='any'||inWin(o.x,W))
-      &&cols.every(c=>COLS[c].f(o.x))&&(!cols.length||o.x.t!=='event'||live(o.x)));
+      &&cols.every(c=>COLS[c].f(o.x))&&(!dest||(o.x.t==='stay'&&DEST[dest].f(o.x)))&&(!cols.length||o.x.t!=='event'||live(o.x)));
     const rank={on:0,soon:1,later:2,tba:3,off:5};
     if(so==='az')r.sort((a,b)=>a.x.n.localeCompare(b.x.n));
     else if(so==='date')r.sort((a,b)=>(a.x.s||'9')<(b.x.s||'9')?-1:(a.x.s||'9')>(b.x.s||'9')?1:0);
@@ -594,6 +607,7 @@ function render(){
   // what we understood, as removable pills
   const pills=[];
   if(col==='saved')pills.push(`<span class="pill">${ic('heart')}My plan<button type="button" data-unset="col" aria-label="Close my plan">${ic('x')}</button></span>`);
+  if(dest&&col!=='saved')pills.push(`<span class="pill">${ic('stay')}Stays · ${DEST[dest].l}<button type="button" data-unset="dest" aria-label="Remove ${DEST[dest].l}">${ic('x')}</button></span>`);
   if(col&&col!=='saved')pills.push(`<span class="pill">${ic(COLS[col].i)}${COLS[col].l}<button type="button" data-unset="col" aria-label="Remove ${COLS[col].l}">${ic('x')}</button></span>`);
   for(const h of P.hits){const lab=h.k==='when'?WL[h.v]:h.k==='cat'?CAT.find(c=>c[0]===h.v)[1]:COLS[h.v].l;if(h.k==='col'&&h.v===col)continue;
     pills.push(`<span class="pill auto" title="Understood from your search">${ic(h.k==='when'?'clock':h.k==='cat'?h.v:COLS[h.v].i)}${lab}<button type="button" data-unword="${esc(h.w.join(' '))}" aria-label="Remove ${lab}">${ic('x')}</button></span>`)}
@@ -613,12 +627,12 @@ function week(){
 function areas(){const a=[...new Set(D.map(x=>x.a))].sort();$('area').innerHTML='<option value="">All areas</option>'+a.map(v=>`<option>${esc(v)}</option>`).join('')}
 
 // shareable links: ?q=…&c=…&w=…&plan=…
-function sync(){try{const u=new URLSearchParams();if(shown){const q=$('q').value.trim();if(q)u.set('q',q);if(cat!=='all')u.set('c',cat);if(when!=='any')u.set('w',when);if(col)u.set('plan',col)}
+function sync(){try{const u=new URLSearchParams();if(shown){const q=$('q').value.trim();if(q)u.set('q',q);if(cat!=='all')u.set('c',cat);if(when!=='any')u.set('w',when);if(col)u.set('plan',col);if(dest)u.set('d',dest)}
   const s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}}
 
 function go(scroll){shown=true;render();
   if(scroll){const top=$('main').getBoundingClientRect().top;if(top>innerHeight*.6||top<0)$('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}}
-function reset(){$('q').value='';cat='all';when='any';col='';$('area').value='';$('price').value='';$('sort').value='rel';$('hidepast').checked=true;shown=false;render()}
+function reset(){$('q').value='';cat='all';when='any';col='';dest='';$('area').value='';$('price').value='';$('sort').value='rel';$('hidepast').checked=true;shown=false;render()}
 
 // ---- actions: save, WhatsApp, calendar ----
 const byKey=k=>all().find(x=>key(x)===k);
@@ -648,10 +662,11 @@ $('planwa').addEventListener('click',()=>{const items=all().filter(x=>plan.has(k
   wa('My Jordan plan 🇯🇴\n\n'+items.map((x,i)=>`${i+1}. ${x.n}${x.t==='event'&&dtTxt(x)?' — '+dtTxt(x):''} (${x.a})`).join('\n')+'\n\nPlanned with Wein? → https://weinjo.com')});
 $('planclear').addEventListener('click',()=>{if(!confirm('Remove everything from your plan?'))return;plan.clear();store.set('wein-plan',[]);render()});
 document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;if(col==='saved')col='';go(true);return}
+  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;if(cat!=='stay')dest='';if(col==='saved')col='';go(true);return}
   const w=e.target.closest('[data-w]');if(w){when=w.dataset.w;if(when!=='any'&&cat!=='event')cat='event';if(col==='saved')col='';go(true);return}
+  const dd=e.target.closest('[data-dest]');if(dd){dest=dd.dataset.dest;cat='stay';when='any';col='';go(true);return}
   const k=e.target.closest('[data-col]');if(k){col=k.dataset.col;cat='all';when='any';go(true);return}
-  const u=e.target.closest('[data-unset]');if(u){if(u.dataset.unset==='col')col='';else when='any';go(false);return}
+  const u=e.target.closest('[data-unset]');if(u){if(u.dataset.unset==='col')col='';else if(u.dataset.unset==='dest')dest='';else when='any';go(false);return}
   const uw=e.target.closest('[data-unword]');if(uw){const rm=uw.dataset.unword.split(' ');$('q').value=$('q').value.split(/\s+/).filter(w=>!rm.includes(norm(w))).join(' ');go(false);return}
   if(e.target.closest('[data-clear]')||e.target.closest('#clear')){reset();return}
   const t=e.target.closest('#try button');if(t){$('q').value=t.dataset.q;cat='all';when='any';col='';go(true);return}
@@ -684,8 +699,8 @@ $('add').addEventListener('submit',async e=>{e.preventDefault();
   b.disabled=false;b.textContent='Send for review'});
 
 // ---- start ----
-{const u=new URLSearchParams(location.search);const q=u.get('q'),c=u.get('c'),w=u.get('w'),p=u.get('plan');
-  if(q)$('q').value=q;if(c&&CAT.some(x=>x[0]===c))cat=c;if(w&&WHEN.some(x=>x[0]===w))when=w;if(p&&(p==='saved'||COLS[p]))col=p;shown=!!(q||c||w||p)}
+{const u=new URLSearchParams(location.search);const q=u.get('q'),c=u.get('c'),w=u.get('w'),p=u.get('plan'),dd=u.get('d');if(dd&&DEST[dd]){dest=dd;cat='stay'}
+  if(q)$('q').value=q;if(c&&CAT.some(x=>x[0]===c))cat=c;if(w&&WHEN.some(x=>x[0]===w))when=w;if(p&&(p==='saved'||COLS[p]))col=p;shown=!!(q||c||w||p||dest)}
 chips();render();
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
   D=Array.isArray(j.items)?j.items:[];
