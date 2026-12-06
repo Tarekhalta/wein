@@ -13,6 +13,20 @@ $NOTIFY_TO = 'tarek.halteh@gmail.com';
 $DATA_DIR  = dirname(__DIR__) . '/wein-submissions';   // not web-accessible
 if (!is_dir($DATA_DIR)) @mkdir($DATA_DIR, 0700, true);
 
+// Retention (see /privacy.html): rate-limit records are deleted after 24 hours,
+// submissions after 12 months.
+foreach (glob($DATA_DIR . '/rate-*.json') ?: [] as $f) if (@filemtime($f) < time() - 86400) @unlink($f);
+$SUBS = $DATA_DIR . '/submissions.jsonl';
+if (is_file($SUBS) && @filemtime($DATA_DIR . '/.purged') < time() - 86400) {
+  $keep = [];
+  foreach (file($SUBS, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+    $r = json_decode($line, true);
+    if (!$r || strtotime($r['received'] ?? 'now') >= strtotime('-12 months')) $keep[] = $line;
+  }
+  @file_put_contents($SUBS, $keep ? implode("\n", $keep) . "\n" : '', LOCK_EX);
+  @touch($DATA_DIR . '/.purged');
+}
+
 // Spam checks: hidden field must be empty, and the form must not be sent instantly.
 if (!empty($_POST['website'])) out(200, ['ok' => true]);
 $ts = (int)($_POST['ts'] ?? 0);
@@ -41,6 +55,7 @@ $s = [
   'phone'    => field('phone', 30),
   'email'    => field('email', 120),
 ];
+if (($_POST['consent'] ?? '') !== 'yes') out(400, ['ok' => false, 'error' => 'Please tick the box to agree to the Terms and Privacy Policy.']);
 foreach (['name' => 'event name', 'start' => 'start date', 'venue' => 'venue', 'desc' => 'description', 'org' => 'your name', 'phone' => 'phone'] as $k => $label)
   if ($s[$k] === '') out(400, ['ok' => false, 'error' => "Please add the $label."]);
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $s['start'])) out(400, ['ok' => false, 'error' => 'Please pick a valid start date.']);
@@ -51,8 +66,9 @@ if ($s['email'] !== '' && !filter_var($s['email'], FILTER_VALIDATE_EMAIL)) $s['e
 $s['id'] = date('Ymd-His') . '-' . substr(md5(uniqid('', true)), 0, 6);
 $s['received'] = date('c');
 $s['status'] = 'pending';
+$s['consent'] = 'Agreed to Terms and Privacy Policy (18+, authorised to share) at ' . $s['received'];
 
-if (@file_put_contents($DATA_DIR . '/submissions.jsonl', json_encode($s, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) === false)
+if (@file_put_contents($SUBS, json_encode($s, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) === false)
   out(500, ['ok' => false, 'error' => 'Could not save right now. Please try again.']);
 
 $lines = [];

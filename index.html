@@ -21,8 +21,7 @@
 <meta name="twitter:image" content="https://weinjo.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wein?","alternateName":["وين","Wein Jordan","weinjo"],"url":"https://weinjo.com/","inLanguage":["en","ar"],"description":"Search engine for events, restaurants and places to go in Amman and Jordan.","potentialAction":{"@type":"SearchAction","target":"https://weinjo.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* VOICE: friendly local search engine, quick and plain-spoken, bilingual.
    IDEA: a Google-style homepage for Jordan, named "Wein?" (وين — "where?").
@@ -133,6 +132,7 @@ form.sb svg{flex:none;color:var(--mut)}
 <style>
 main{padding:22px 0 40px}
 .stat{color:var(--mut);font-size:14px;margin:0 0 6px}
+.idle{list-style:none;padding:28px 0;color:var(--mut);font-size:15px}.idle b{color:var(--ink);font-weight:500}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 @media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 300px}}
 .res{list-style:none;margin:0;padding:0}
@@ -199,6 +199,8 @@ aside .btn{margin-top:12px;width:100%;min-height:44px;border:0;border-radius:10p
           <label for="am">Email</label><input id="am" name="email" type="email" maxlength="120">
           <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="hp">Leave empty</label><input id="hp" name="website" tabindex="-1" autocomplete="off"></div>
           <input type="hidden" name="ts" id="ats">
+          <label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);margin-top:14px"><input type="checkbox" id="acs" name="consent" value="yes" required style="width:auto;min-height:0;margin-top:4px;flex:none"><span>I'm 18 or older, I'm allowed to share this event, and I agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>. *</span></label>
+          <p class="note">We use your name and contact details only to review your event and reply to you. They are never published.</p>
           <button class="btn" type="submit" id="asb">Send for review</button>
           <p class="note" id="amsg" role="status" aria-live="polite"></p>
         </form>
@@ -211,13 +213,18 @@ aside .btn{margin-top:12px;width:100%;min-height:44px;border:0;border-radius:10p
 <style>
 footer{border-top:1px solid var(--line);background:var(--card);padding:22px 0;font-size:13px;color:var(--mut)}
 footer p{margin:4px 0;max-width:80ch}
+footer .disc{color:var(--ink);margin-top:12px}
+footer .legal{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 6px}footer .legal a{min-height:32px;display:inline-flex;align-items:center;font-weight:500}
 </style>
 <footer>
   <div class="wrap">
     <p><b>Wein? وين</b> helps you find what's on in Amman and across Jordan: events this weekend, concerts, Christmas markets, restaurants, cafés, nightlife, family activities and day trips to Dead Sea, Petra and Wadi Rum.</p>
     <p dir="rtl" lang="ar">وين؟ محرك بحث للأردن: فعاليات عمّان هذا الأسبوع، مطاعم وكافيهات، سهرات، نشاطات للعائلة ورحلات ليوم واحد إلى البحر الميت والبترا ووادي رم.</p>
     <p>Event dates come from ticketing sites (calendar.jo, Tzkrti, eTathkara), organisers and local guides — each result links its source. A green tick means the venue was confirmed active in 2026; for the rest, check hours on Maps before you go.</p>
-    <p>Wein? · Amman, Jordan · <a href="https://weinjo.com/">weinjo.com</a></p>
+    <p class="disc"><b>Disclaimer:</b> all events on Wein? are taken from listings that are already public, such as ticketing sites, organiser and venue pages and local news. We're not the organiser, don't sell tickets and aren't affiliated with the events or venues shown. Details can change, so always confirm with the organiser. <a href="/disclaimer.html">Read the full disclaimer</a>.</p>
+    <p class="disc" dir="rtl" lang="ar"><b>إخلاء مسؤولية:</b> جميع الفعاليات في وين؟ مأخوذة من إعلانات منشورة للعموم مسبقاً. لسنا الجهة المنظِّمة ولا نبيع التذاكر، لذا تأكد من التفاصيل مع المنظِّم.</p>
+    <nav class="legal" aria-label="Legal"><a href="/disclaimer.html">Disclaimer</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="mailto:tarek.halteh@gmail.com">Contact</a></nav>
+    <p>© 2026 Wein? · Amman, Jordan · <a href="https://weinjo.com/">weinjo.com</a></p>
   </div>
 </footer>
 
@@ -234,7 +241,7 @@ const toD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(s,n)=>{const d=toD(s);d.setDate(d.getDate()+n);return iso(d)};
 const fmt=s=>toD(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const now=new Date();const today=iso(now);
-let D=[],cat='all',when='any';
+let D=[],cat='all',when='any',shown=false;
 let mine=[];try{mine=JSON.parse(localStorage.getItem('wein-mine')||'[]')}catch(e){}
 const all=()=>D.concat(mine);
 
@@ -260,6 +267,7 @@ const press=(box,attr,val)=>box.querySelectorAll('.chip').forEach(c=>c.setAttrib
 function score(x,terms){if(!terms.length)return 1;const hay=norm([x.n,x.ar,x.a,x.c,x.g,x.d,LBL[x.t]].join(' '));let s=0;for(const t of terms){if(!hay.includes(t))return 0;if(norm(x.n).includes(t)||norm(x.ar).includes(t))s+=3;else if(norm(x.g).includes(t))s+=2;else s+=1}return s}
 
 function render(){
+  if(!shown){$('stat').textContent='';$('res').innerHTML='<li class="idle"><b>Search above or tap a category</b> to see events, restaurants and places.<br><span lang="ar" dir="rtl">ابحث أو اختر فئة لعرض النتائج.</span></li>';return}
   const raw=$('q').value.trim(),q=norm(raw),terms=q.split(/\s+/).filter(Boolean);
   const ar=$('area').value,pr=$('price').value,so=$('sort').value,hp=$('hidepast').checked;
   let r=all().map(x=>({x,s:score(x,terms),st:status(x)})).filter(o=>o.s>0
@@ -287,18 +295,19 @@ function week(){
 function areas(){const a=[...new Set(D.map(x=>x.a))].sort();$('area').innerHTML='<option value="">All areas</option>'+a.map(v=>`<option>${esc(v)}</option>`).join('')}
 
 
-$('sb').addEventListener('submit',e=>{e.preventDefault();render()});
+const go=()=>{shown=true;render()};
+$('sb').addEventListener('submit',e=>{e.preventDefault();go()});
 $('addev').addEventListener('click',()=>setTimeout(()=>$('an').focus({preventScroll:true}),400));
-$('q').addEventListener('input',render);
-['area','price','sort','hidepast'].forEach(id=>$(id).addEventListener('change',render));
-$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;press($('chips'),'c',cat);render()});
-$('when').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;when=b.dataset.w;press($('when'),'w',when);if(when!=='any'&&cat!=='event'){cat='event';press($('chips'),'c',cat)}render()});
-document.querySelector('.try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('q').value=b.dataset.q;cat='all';when='any';press($('chips'),'c',cat);press($('when'),'w',when);render()});
+$('q').addEventListener('input',()=>{if($('q').value.trim())shown=true;render()});
+['area','price','sort','hidepast'].forEach(id=>$(id).addEventListener('change',go));
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;press($('chips'),'c',cat);go()});
+$('when').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;when=b.dataset.w;press($('when'),'w',when);if(when!=='any'&&cat!=='event'){cat='event';press($('chips'),'c',cat)}go()});
+document.querySelector('.try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('q').value=b.dataset.q;cat='all';when='any';press($('chips'),'c',cat);press($('when'),'w',when);go()});
 $('res').addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.share);b.textContent='Copied'}catch(err){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy name',1500)});
 $('ats').value=Date.now();
 $('add').addEventListener('submit',async e=>{e.preventDefault();
   const f=e.target,m=$('amsg'),b=$('asb');
-  if(!f.checkValidity()){const bad=f.querySelector(':invalid');m.textContent='Please fill in: '+(bad.labels[0]?.textContent.replace(' *','')||'required fields')+'.';bad.focus();return}
+  if(!f.checkValidity()){const bad=f.querySelector(':invalid');m.textContent=bad.type==='checkbox'?'Please tick the box to agree to the Terms and Privacy Policy.':'Please fill in: '+(bad.labels[0]?.textContent.replace(' *','')||'required fields')+'.';bad.focus();return}
   b.disabled=true;b.textContent='Sending…';m.textContent='';
   try{const r=await fetch('submit.php',{method:'POST',body:new FormData(f)});const j=await r.json().catch(()=>({}));
     if(r.ok&&j.ok){f.reset();$('ats').value=Date.now();m.textContent='Thanks! Your event was sent. We\u2019ll review it and get back to you within 24 hours. شكراً!'}
@@ -310,7 +319,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
   D=Array.isArray(j.items)?j.items:[];
   const n=D.filter(x=>x.t==='event'&&['on','soon','later'].includes(status(x))).length;
   $('upd').innerHTML=`Listings updated <b>${esc(fmt(j.updated))} ${esc(String(j.updated).slice(0,4))}</b> · ${n} upcoming events · ${D.filter(x=>x.t!=='event').length} places`;
-  areas();{const u=new URLSearchParams(location.search).get('q');if(u)$('q').value=u}render();week();
+  areas();{const u=new URLSearchParams(location.search).get('q');if(u){$('q').value=u;shown=true}}render();week();
 }).catch(()=>{$('upd').textContent='Couldn’t load listings — refresh to try again.';render();week()});
 }
 </script>

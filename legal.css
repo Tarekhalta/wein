@@ -1,0 +1,31 @@
+/* Shared style for Wein? legal pages (same tokens as the home page) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1210);--ink:light-dark(#141414,#eef1ee);--mut:light-dark(#5d635f,#9ba39e);--line:light-dark(#e4e7e4,#262b28);--card:light-dark(#f5f7f5,#171b18);--green:light-dark(#007a3d,#3fbf7a);--red:light-dark(#ce1126,#ff5a6a);--link:light-dark(#0b4fd6,#8ab4ff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo .g{color:var(--green)}.logo .r{color:var(--red)}
+header nav{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:14px}
+header nav a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+header nav a[aria-current=page]{color:var(--ink);font-weight:500}
+main{padding:28px 0 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.eff{color:var(--mut);font-size:14px;margin:0 0 24px}
+h2{font-size:20px;margin:32px 0 8px}
+h3{font-size:16px;margin:18px 0 4px}
+p,li{max-width:70ch}
+ul{padding-inline-start:22px}
+li{margin:4px 0}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 8px}
+.sum p{margin:6px 0}
+.ar{font-family:"Readex Pro",Tahoma,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{text-align:start;vertical-align:top;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+th{font-weight:500;color:var(--mut);font-size:13px}
+.tw{overflow-x:auto}
+footer{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:13px;color:var(--mut)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}
