@@ -197,13 +197,10 @@ legend{font-size:12px;font-weight:500;color:var(--mut);text-transform:uppercase;
 
 /* ---------- footer ---------- */
 footer{background:var(--bg);border-top:1px solid var(--line);padding:36px 0 28px;font-size:14px;color:var(--mut)}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
-@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
 footer .flogo{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin:0 0 8px}
 footer .flogo .g{color:var(--green)}footer .flogo .r{color:var(--red)}
 footer p{margin:6px 0;max-width:62ch}
-.disc{background:var(--soft);border-radius:14px;padding:14px 16px;color:var(--ink)}
-.disc p{margin:4px 0;font-size:13px}
+.disc{margin-top:10px;font-size:12px;line-height:1.5;color:var(--mut);max-width:none}.disc a{color:var(--mut);text-decoration:underline}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-flex;align-items:center}
 .copy{margin-top:8px;font-size:13px}
@@ -380,20 +377,15 @@ footer nav a{color:var(--ink);font-weight:500;min-height:32px;display:inline-fle
 
 <footer>
   <div class="wrap">
-    <div class="fgrid">
-      <div>
+    <div>
         <p class="flogo">W<span class="g">e</span><span class="r">i</span><span class="g">n</span>?</p>
         <p>Wein? helps you find what's on in Amman and across Jordan: events this weekend, concerts, Christmas markets, restaurants, cafés, nightlife, family activities and day trips to the Dead Sea, Petra and Wadi Rum.</p>
         <p dir="rtl" lang="ar">وين؟ محرك بحث للأردن: فعاليات عمّان هذا الأسبوع، مطاعم وكافيهات، سهرات، نشاطات للعائلة ورحلات ليوم واحد إلى البحر الميت والبترا ووادي رم.</p>
         <p>Event dates come from ticketing sites (calendar.jo, Tzkrti, eTathkara), organisers and local guides, and each result links its source. A green tick means we confirmed the place was active in 2026. For the rest, check opening hours on Maps before you go.</p>
       </div>
-      <div class="disc">
-        <p><b>Disclaimer:</b> all events on Wein? are taken from listings that are already public, such as ticketing sites, organiser and venue pages and local news. We're not the organiser, don't sell tickets and aren't affiliated with the events or venues shown. Details can change, so always confirm with the organiser. <a href="/disclaimer.html">Read the full disclaimer</a>.</p>
-        <p dir="rtl" lang="ar"><b>إخلاء مسؤولية:</b> جميع الفعاليات في وين؟ مأخوذة من إعلانات منشورة للعموم مسبقاً. لسنا الجهة المنظِّمة ولا نبيع التذاكر، لذا تأكد من التفاصيل مع المنظِّم.</p>
-      </div>
-    </div>
     <nav aria-label="Legal"><a href="/disclaimer.html">Disclaimer</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="mailto:tarek.halteh@gmail.com">Contact</a></nav>
     <p class="copy">© 2026 Wein? · Amman, Jordan · <a href="https://weinjo.com/">weinjo.com</a></p>
+    <p class="disc">All events are taken from listings that are already public. Wein? isn't the organiser, doesn't sell tickets and isn't affiliated with the events or venues shown, so please confirm details with the organiser. <a href="/disclaimer.html">Disclaimer</a> · <span lang="ar" dir="rtl">جميع الفعاليات مأخوذة من إعلانات منشورة للعموم.</span></p>
   </div>
 </footer>
 
